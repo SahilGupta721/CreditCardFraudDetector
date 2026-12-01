@@ -67,23 +67,22 @@ git clone https://github.com/SahilGupta721/AI-ML-Project.git
 cd AI-ML-Project
 ```
 
-2. Set up the Python virtual environment:
+2. Install [uv](https://docs.astral.sh/uv/) and the dependencies:
 ```bash
-python -m venv virtual-env
-source virtual-env/Scripts/activate   # Windows
-# or
-source virtual-env/bin/activate       # Mac/Linux
+cd backend
+uv sync                 # creates .venv from uv.lock
+uv sync --group train   # also install imbalanced-learn (only needed to retrain)
 ```
 
-3. Install dependencies:
+3. Run the API locally:
 ```bash
-pip install -r requirements.txt
+uv run uvicorn main:app --reload
 ```
 
 4. Run the model script for evaluation or training:
 ```bash
-cd backend/ai_model
-python ai-model.py
+cd ai_model
+uv run --group train python ai-model.py
 ```
 
 ---
